@@ -844,6 +844,7 @@ button {
   gap: 18px;
 }
 
+
 .contact-icon {
   min-width: 52px;
   height: 52px;
@@ -854,6 +855,7 @@ button {
   border-radius: 12px;
   font-size: 23px;
 }
+
 
 .contact-item h3 {
   color: #173b2b;

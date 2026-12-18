@@ -52,20 +52,7 @@ document.querySelectorAll(".nav-menu a").forEach(function (link) {
 console.log("Vasmar Gram Panchayat website is running!");
 
 
-// CONTACT FORM DEMO
 
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-  contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    document.getElementById("formMessage").textContent =
-      " ";
-
-    contactForm.reset();
-  });
-}
 
 
 // AUTOMATIC COPYRIGHT YEAR
@@ -74,4 +61,65 @@ const yearElement = document.getElementById("currentYear");
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
+}
+
+const form = document.getElementById("contactForm");
+
+if (form) {
+
+    const form = document.getElementById("contactForm");
+
+    if (form);
+
+    form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const message = document.getElementById("formMessage");
+        const button = form.querySelector('button[type="submit"]');
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        const submission = {
+            name: document.getElementById("visitorName").value.trim(),
+            email: document.getElementById("visitorEmail").value.trim(),
+            phone: document.getElementById("visitorPhone").value.trim(),
+            submission_type: document.getElementById("submissionType").value,
+            subject: document.getElementById("visitorSubject").value.trim(),
+            message: document.getElementById("visitorMessage").value.trim(),
+            status: "new"
+        };
+
+        try {
+
+            const { error } = await window.supabaseClient
+                .from("submissions")
+                .insert([submission]);
+
+            if (error) throw error;
+
+            message.textContent = "आपली माहिती यशस्वीरित्या पाठवली!";
+            message.style.color = "green";
+
+            form.reset();
+
+        } catch (error) {
+
+            console.error("Submission error:", error);
+
+            message.textContent =
+                "माहिती पाठवताना समस्या आली. कृपया पुन्हा प्रयत्न करा.";
+
+            message.style.color = "red";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "चौकशी समाविष्ट करा →";
+
+        }
+
+    });
+
 }
