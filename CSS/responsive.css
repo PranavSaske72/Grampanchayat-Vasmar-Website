@@ -1,0 +1,323 @@
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        gap: 10px;
+    }
+
+    .nav-menu {
+        gap: 0;
+    }
+
+    .nav-link {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+
+    .contact-btn {
+        display: none;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        background: white;
+        padding: 15px 20px;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        box-shadow: 0 15px 25px #00000012;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        text-align: left;
+        padding: 14px;
+    }
+
+    .dropdown-menu {
+        position: static;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        padding-left: 15px;
+    }
+
+    .dropdown.open .dropdown-menu {
+        display: block;
+    }
+
+    .topbar-content {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .logo-text h2 {
+        font-size: 12px;
+    }
+
+    .logo-text p {
+        font-size: 9px;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+
+/* ==================================
+   HERO RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 760px) {
+
+    .hero {
+        min-height: 600px;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding-top: 80px;
+        padding-bottom: 100px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 9vw, 53px);
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    .announcement-content {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero-content {
+        padding-top: 65px;
+        padding-bottom: 75px;
+    }
+
+    .hero-badge {
+        font-size: 9px;
+        padding: 9px 12px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .hero-location {
+        font-size: 10px;
+        margin-top: 30px;
+    }
+
+    .announcement-label {
+        font-size: 9px;
+    }
+
+    .announcement-content p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+}
+
+
+
+/* CITIZEN SERVICES RESPONSIVE */
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 70px 0;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 26px 22px;
+  }
+}
+
+
+
+/* DEVELOPMENT SECTION RESPONSIVE */
+
+@media (max-width: 900px) {
+  .development-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .development-section {
+    padding: 70px 0;
+  }
+
+  .development-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .development-card {
+    padding: 25px 22px;
+  }
+}
+
+
+/* NOTICES RESPONSIVE */
+
+@media (max-width: 600px) {
+  .notices-section {
+    padding: 70px 0;
+  }
+
+  .notice-card {
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .notice-date {
+    min-width: 58px;
+    height: 65px;
+  }
+
+  .notice-content h3 {
+    font-size: 16px;
+  }
+
+  .notice-content p {
+    font-size: 13px;
+  }
+
+  .notice-arrow {
+    font-size: 19px;
+  }
+}
+
+/* GALLERY RESPONSIVE */
+
+@media (max-width: 600px) {
+  .gallery-section {
+    padding: 70px 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item {
+    height: 240px;
+  }
+}
+
+
+/* CONTACT RESPONSIVE */
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 70px 0;
+  }
+
+  .contact-form-box {
+    padding: 24px 18px;
+  }
+}
+
+
+
+/* FOOTER RESPONSIVE */
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding-top: 55px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
