@@ -263,7 +263,7 @@ button {
     display: flex;
     align-items: center;
 
-    background: url("../assets/images/gramp front view.png") center/cover no-repeat;
+    background: url("../ASSETS/images/gramp front view.png") center/cover no-repeat;
     overflow: hidden;
 }
 
