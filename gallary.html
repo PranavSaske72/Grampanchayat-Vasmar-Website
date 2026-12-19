@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Gallery | Vasmar Gram Panchayat</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Copy the complete navbar from index.html here -->
+
+    <!-- Navbar -->
+    <header class="header">
+        <div class="container navbar">
+
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <div class="logo-icon">🏛️</div>
+
+                <div class="logo-text">
+                    <h2>ग्रामपंचायत कार्यालय वसमार</h2>
+                    <p>ता. साक्री, जि. धुळे</p>
+                </div>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="#home" class="nav-link">Home</a>
+
+                <a href="about.html" class="nav-link">About Us</a>
+
+                <!-- Dropdown -->
+                <div class="dropdown">
+
+        <button class="nav-link dropdown-btn" id="dropdownBtn">
+            Services <span>⌄</span>
+        </button>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="index.html#services">All Services</a>
+        </div>
+
+    </div>
+
+                <a href="development.html" class="nav-link">विकास</a>  
+
+                <a href="#notices" class="nav-link">सूचना</a>
+
+
+                <a href="#gallery" class="nav-link">गॅलरी</a>
+                
+
+                <a href="#contact" class="nav-link">संपर्क करा</a>
+
+            </nav>
+
+            <!-- Contact Button -->
+            <a href="#contact" class="contact-btn">
+                Contact Us ↗
+            </a>
+
+            <!-- Mobile Menu -->
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <main class="gallery-page">
+
+        <!-- HERO SECTION -->
+        <section class="gallery-hero">
+            <div class="gallery-hero-content">
+                <span>EXPLORE OUR VILLAGE</span>
+                <h1>Vasmar Village Gallery</h1>
+                <p>
+                    A glimpse of our village, its people,
+                    surroundings and development.
+                </p>
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="gallery-intro">
+            <span>OUR MEMORIES</span>
+            <h2>Discover Vasmar Through Pictures</h2>
+            <p>
+                Explore photographs showcasing village life,
+                local surroundings and community activities.
+            </p>
+        </section>
+
+        <!-- PHOTO GALLERY -->
+        <section class="gallery-main">
+            <div class="gallery-container">
+
+                <div class="gallery-heading">
+                    <h2>Village Photographs</h2>
+                    <p>Explore our collection of village pictures.</p>
+                </div>
+
+                <div class="gallery-photo-grid">
+
+                    <div class="gallery-photo">
+                        <img src="assets/images/village-1.png"
+                             alt="Vasmar village photograph">
+                        <div class="gallery-photo-overlay">
+                            <h3>Village View</h3>
+                            <span>Vasmar, Maharashtra</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-photo">
+                        <img src="assets/images/village-2.png"
+                             alt="Village surroundings">
+                        <div class="gallery-photo-overlay">
+                            <h3>Village Surroundings</h3>
+                            <span>Vasmar, Maharashtra</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-photo">
+                        <img src="assets/images/village-3.png"
+                             alt="Village infrastructure">
+                        <div class="gallery-photo-overlay">
+                            <h3>Village Infrastructure</h3>
+                            <span>Vasmar, Maharashtra</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-photo">
+                        <img src="assets/images/village-4.png"
+                             alt="Community and village life">
+                        <div class="gallery-photo-overlay">
+                            <h3>Community Life</h3>
+                            <span>Vasmar, Maharashtra</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="gallery-note">
+                    More village photographs and verified
+                    development pictures can be added here.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- IMAGE VIEWER -->
+        <div class="gallery-lightbox" id="galleryLightbox">
+            <button class="gallery-close" id="galleryClose"
+                    aria-label="Close image viewer">&times;</button>
+
+            <img src="" alt="Enlarged village photograph"
+                 id="lightboxImage">
+        </div>
+
+    </main>
+
+    <!-- Copy the complete footer from index.html here -->
+
+    <script src="js/main.js"></script>
+
+    <script>
+        const galleryPhotos = document.querySelectorAll(".gallery-photo img");
+        const lightbox = document.getElementById("galleryLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const galleryClose = document.getElementById("galleryClose");
+
+        galleryPhotos.forEach(function(photo) {
+            photo.addEventListener("click", function() {
+                lightboxImage.src = photo.src;
+                lightboxImage.alt = photo.alt;
+                lightbox.classList.add("active");
+            });
+        });
+
+        galleryClose.addEventListener("click", function() {
+            lightbox.classList.remove("active");
+        });
+
+        lightbox.addEventListener("click", function(event) {
+            if (event.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                lightbox.classList.remove("active");
+            }
+        });
+    </script>
+
+</body>
+</html>
